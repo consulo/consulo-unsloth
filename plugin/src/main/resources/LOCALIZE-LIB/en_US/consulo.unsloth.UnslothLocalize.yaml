@@ -1,0 +1,42 @@
+provider.name:
+    text: Unsloth
+label.server.url:
+    text: 'Server URL:'
+label.api.key:
+    text: 'API key (Settings > API in Unsloth Studio):'
+button.test.connection:
+    text: Test Connection
+status.unknown:
+    text: Connection not checked
+status.checking:
+    text: Connecting...
+status.connected:
+    text: Unsloth Studio answers at {0}
+status.failed:
+    text: '{0}'
+model.loaded:
+    text: 'Loaded - context {0}'
+model.not.loaded:
+    text: Not loaded
+effort.off:
+    text: 'Off'
+effort.on:
+    text: 'On'
+effort.minimal:
+    text: Minimal
+effort.low:
+    text: Low
+effort.medium:
+    text: Medium
+effort.high:
+    text: High
+effort.xhigh:
+    text: Extra high
+effort.max:
+    text: Max
+error.server:
+    text: 'Unsloth Studio answered {0}: {1}'
+error.no.answer:
+    text: Nothing answers at {0} - is Unsloth Studio running?
+error.timeout:
+    text: '{0} did not answer in time'

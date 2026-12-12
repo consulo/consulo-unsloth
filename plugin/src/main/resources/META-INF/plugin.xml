@@ -1,0 +1,12 @@
+<consulo-plugin url="https://github.com/consulo/consulo-unsloth">
+    <id>consulo.unsloth</id>
+    <name>Unsloth</name>
+    <version>SNAPSHOT</version>
+    <vendor>consulo.io</vendor>
+    <description>Unsloth Studio as an AI provider - chats with the models of Unsloth Studio in the AI Chat tool window, with streaming answers, tools of the IDE, images and thinking of the models which support them.</description>
+    <localize>consulo.unsloth.UnslothLocalize</localize>
+
+    <tags>
+        <tag>ai</tag>
+    </tags>
+</consulo-plugin>
