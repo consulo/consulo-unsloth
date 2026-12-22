@@ -33,6 +33,7 @@ import consulo.ai.AIStopReason;
 import consulo.ai.AIStreamListener;
 import consulo.ai.AITool;
 import consulo.ai.AIUsage;
+import consulo.localize.LocalizeValue;
 import consulo.unsloth.localize.UnslothLocalize;
 import org.jspecify.annotations.Nullable;
 
@@ -55,6 +56,7 @@ import java.util.ArrayList;
 import java.util.Base64;
 import java.util.EnumSet;
 import java.util.List;
+import java.util.Locale;
 import java.util.Map;
 import java.util.Set;
 import java.util.TreeMap;
@@ -126,8 +128,9 @@ final class UnslothClient {
             if (id.isEmpty()) {
                 continue;
             }
-            String displayName = string(json, "display_name", id);
-            if (!bool(json, "loaded")) {
+            boolean loaded = bool(json, "loaded");
+            LocalizeValue displayName = displayName(json, id, loaded);
+            if (!loaded) {
                 models.add(UnslothModel.notLoaded(id, displayName));
                 continue;
             }
@@ -171,6 +174,25 @@ final class UnslothClient {
                 bool(status, "reasoning_always_on")));
         }
         return models;
+    }
+
+    /**
+     * The name of the model with its quant - Studio lists a GGUF repo with several quants on disk once more per quant,
+     * as {@code <id>:<quant>} with the same display name, so the quant is the only difference to show.
+     * The row of the repo itself tells the quant only when it is loaded - else it is just the first one on disk.
+     */
+    private static LocalizeValue displayName(JsonObject json, String id, boolean loaded) {
+        String name = string(json, "display_name", id);
+        String quant = string(json, "quant", "");
+        if (quant.isEmpty() || name.toLowerCase(Locale.ROOT).endsWith(quant.toLowerCase(Locale.ROOT))) {
+            return LocalizeValue.of(name);
+        }
+        String pin = ":" + quant;
+        boolean pinned = id.regionMatches(true, id.length() - pin.length(), pin, 0, pin.length());
+        if (!pinned && !loaded) {
+            return LocalizeValue.of(name);
+        }
+        return UnslothLocalize.modelNameWithQuant(name, quant);
     }
 
     /**

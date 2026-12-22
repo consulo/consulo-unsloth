@@ -43,9 +43,9 @@ record UnslothModel(String getId,
     /**
      * A model Studio is not loaded with - what it can do is told only once it is loaded, most models take tools.
      */
-    static UnslothModel notLoaded(String id, String displayName) {
+    static UnslothModel notLoaded(String id, LocalizeValue displayName) {
         return new UnslothModel(id,
-            LocalizeValue.of(displayName),
+            displayName,
             -1,
             Set.of(AIModelCapability.STREAMING, AIModelCapability.TOOL_USE),
             List.of(),
@@ -66,7 +66,7 @@ record UnslothModel(String getId,
      * @param alwaysThinks whether the thinking of the model cannot be turned off
      */
     static UnslothModel loaded(String id,
-                               String displayName,
+                               LocalizeValue displayName,
                                int contextWindow,
                                Set<AIModelCapability> capabilities,
                                List<String> effortLevels,
@@ -86,7 +86,7 @@ record UnslothModel(String getId,
             }
         }
         LocalizeValue description = contextWindow > 0 ? UnslothLocalize.modelLoaded(contextWindow) : LocalizeValue.empty();
-        return new UnslothModel(id, LocalizeValue.of(displayName), contextWindow, capabilities, List.copyOf(efforts), description);
+        return new UnslothModel(id, displayName, contextWindow, capabilities, List.copyOf(efforts), description);
     }
 
     private static LocalizeValue effortName(String level) {

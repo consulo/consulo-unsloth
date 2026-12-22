@@ -40,3 +40,5 @@ error.no.answer:
     text: Nothing answers at {0} - is Unsloth Studio running?
 error.timeout:
     text: '{0} did not answer in time'
+model.name.with.quant:
+    text: '{0} · {1}'
